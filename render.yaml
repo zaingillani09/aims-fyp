@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: aims-fyp
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: daphne -b 0.0.0.0 -p $PORT aims.asgi:application
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_DRIVE_TOKEN_JSON
+        sync: false
